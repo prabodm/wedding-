@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Naleen & Dulakshi - Wedding Invitation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FDF8F3;
+      --bg-warm: #F9F3EB;
+      --fg: #3D3229;
+      --fg-light: #6B5D4D;
+      --muted: #9A8B7A;
+      --accent: #C4A574;
+      --accent-dark: #A68B5B;
+      --card: #FFFFFF;
+      --border: #E5DDD3;
+      --envelope: #F5EBE0;
+      --envelope-dark: #E8DDD0;
+      --envelope-shadow: #D4C4B0;
+      --wine: #722F37;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background-color: var(--bg);
+      color: var(--fg);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-serif {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* Background Pattern */
+    .bg-pattern {
+      position: fixed;
+      inset: 0;
+      background-image: 
+        radial-gradient(circle at 20% 30%, rgba(196, 165, 116, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(196, 165, 116, 0.06) 0%, transparent 50%),
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C4A574' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Envelope Styles */
+    .envelope-container {
+      position: relative;
+      width: 320px;
+      height: 220px;
+      cursor: pointer;
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @media (min-width: 640px) {
+      .envelope-container {
+        width: 420px;
+        height: 280px;
+      }
+    }
+
+    .envelope-container:hover:not(.opened) {
+      transform: scale(1.02);
+    }
+
+    .envelope-body {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, var(--envelope) 0%, var(--envelope-dark) 100%);
+      border-radius: 8px;
+      box-shadow: 
+        0 20px 60px rgba(61, 50, 41, 0.15),
+        0 8px 20px rgba(61, 50, 41, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 55%;
+      background: linear-gradient(180deg, var(--envelope-dark) 0%, var(--envelope-shadow) 100%);
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      transform-origin: top center;
+      transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      z-index: 10;
+      border-radius: 8px 8px 0 0;
+      box-shadow: 0 4px 15px rgba(61, 50, 41, 0.1);
+    }
+
+    .envelope-flap::after {
+      content: '';
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 50px;
+      height: 50px;
+      background: radial-gradient(circle, var(--accent) 0%, var(--accent-dark) 100%);
+      border-radius: 50%;
+      opacity: 0.2;
+    }
+
+    .envelope-inner {
+      position: absolute;
+      top: 10%;
+      left: 5%;
+      right: 5%;
+      bottom: 5%;
+      background: linear-gradient(180deg, #F8F2EA 0%, #F5EDE2 100%);
+      border-radius: 4px;
+    }
+
+    .envelope-container.opened .envelope-flap {
+      transform: rotateX(180deg);
+    }
+
+    /* Card Styles */
+    .card-container {
+      position: absolute;
+      width: 280px;
+      height: 380px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, 20px);
+      z-index: 5;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @media (min-width: 640px) {
+      .card-container {
+        width: 340px;
+        height: 460px;
+      }
+    }
+
+    .envelope-container.opened .card-container {
+      transform: translate(-50%, -200px);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    @media (min-width: 640px) {
+      .envelope-container.opened .card-container {
+        transform: translate(-50%, -260px);
+      }
+    }
+
+    .invitation-card {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, #FFFFFF 0%, var(--bg-warm) 100%);
+      border-radius: 12px;
+      box-shadow: 
+        0 25px 80px rgba(61, 50, 41, 0.2),
+        0 10px 30px rgba(61, 50, 41, 0.1);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .invitation-card::before {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-section.expanded {
+      min-height: auto;
+      padding-bottom: 4rem;
+    }
+
+    /* Floating elements */
+    .floating-element {
+      position: absolute;
+      opacity: 0.08;
+      pointer-events: none;
+    }
+
+    .floating-element.flower-1 {
+      top: 10%;
+      left: 5%;
+      width: 80px;
+      height: 80px;
+      animation: float 8s ease-in-out infinite;
+    }
+
+    .floating-element.flower-2 {
+      bottom: 15%;
+      right: 8%;
+      width: 100px;
+      height: 100px;
+      animation: float 10s ease-in-out infinite reverse;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(5deg); }
+    }
+
+    /* Main Card Styles */
+    .main-card {
+      background: var(--card);
+      border-radius: 16px;
+      box-shadow: 0 4px 30px rgba(61, 50, 41, 0.08);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    /* Couple Photo */
+    .couple-photo {
+      width: 100%;
+      height: auto;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .couple-photo img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Message Host Link */
+    .message-host {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 14px;
+      transition: color 0.3s ease;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    .message-host:hover {
+      color: var(--accent-dark);
+    }
+
+    /* Staggered Animation */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal-item.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      .envelope-flap,
+      .card-container,
+      .envelope-container,
+      .reveal-item,
+      .floating-element {
+        transition: none;
+        animation: none;
+      }
+      
+      .envelope-container.opened .card-container {
+        transform: translate(-50%, -200px);
+      }
+    }
+
+    /* Scroll indicator */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    .scroll-indicator.visible {
+      opacity: 1;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+      40% { transform: translateX(-50%) translateY(-10px); }
+      60% { transform: translateX(-50%) translateY(-5px); }
+    }
+
+    /* Toast notification */
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--fg);
+      color: var(--card);
+      padding: 16px 28px;
+      border-radius: 8px;
+      font-size: 14px;
+      opacity: 0;
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 100;
+      box-shadow: 0 10px 40px rgba(61, 50, 41, 0.3);
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* Decorative corner */
+    .corner-decoration {
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      opacity: 0.15;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .corner-decoration.top-left {
+      top: 20px;
+      left: 20px;
+    }
+
+    .corner-decoration.bottom-right {
+      bottom: 20px;
+      right: 20px;
+      transform: rotate(180deg);
+    }
+
+    /* Input Styles */
+    .form-input {
+      background: transparent;
+      border: none;
+      border-bottom: 1px dashed var(--border);
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      color: var(--fg);
+      width: 100%;
+      max-width: 280px;
+      padding: 4px 0;
+      transition: border-color 0.3s ease;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-bottom-color: var(--accent);
+    }
+
+    .form-input::placeholder {
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    /* Copy Button */
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 28px;
+      background: var(--fg);
+      color: var(--bg);
+      border: none;
+      border-radius: 8px;
+      font-weight: 500;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 100%;
+      max-width: 300px;
+      margin-top: 1.5rem;
+      text-transform: uppercase;
+    }
+
+    .copy-btn:hover {
+      background: var(--wine);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(61, 50, 41, 0.2);
+    }
+    
+    .copy-btn:disabled {
+        background: var(--muted);
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-pattern"></div>
+  
+  <!-- Floating Decorative Elements -->
+  <svg class="floating-element flower-1" viewBox="0 0 100 100" fill="none">
+    <path d="M50 10 C60 30, 80 40, 90 50 C70 60, 60 80, 50 90 C40 70, 20 60, 10 50 C30 40, 40 20, 50 10Z" fill="currentColor" style="color: var(--accent)"/>
+  </svg>
+  <svg class="floating-element flower-2" viewBox="0 0 100 100" fill="none">
+    <circle cx="50" cy="50" r="8" fill="currentColor" style="color: var(--accent)"/>
+    <circle cx="50" cy="25" r="12" fill="currentColor" style="color: var(--accent)"/>
+    <circle cx="50" cy="75" r="12" fill="currentColor" style="color: var(--accent)"/>
+    <circle cx="25" cy="50" r="12" fill="currentColor" style="color: var(--accent)"/>
+    <circle cx="75" cy="50" r="12" fill="currentColor" style="color: var(--accent)"/>
+  </svg>
+
+  <!-- Hero Section with Envelope -->
+  <section class="hero-section" id="heroSection">
+    <div class="text-center mb-8 reveal-item" style="transition-delay: 0.1s;">
+      <p class="text-sm tracking-widest uppercase" style="color: var(--muted);">You are cordially invited to</p>
+    </div>
+    
+    <div class="envelope-container" id="envelope" role="button" tabindex="0" aria-label="Open invitation envelope">
+      <div class="envelope-body"></div>
+      <div class="envelope-inner"></div>
+      <div class="envelope-flap"></div>
+      
+      <div class="card-container">
+        <div class="invitation-card flex flex-col justify-center items-center text-center p-6">
+          <p class="text-xs tracking-widest uppercase mb-2" style="color: var(--muted);">Save the Date</p>
+          <h1 class="font-serif text-3xl sm:text-4xl font-light mb-2" style="color: var(--fg);">
+            Naleen
+          </h1>
+          <p class="font-serif text-2xl italic mb-2" style="color: var(--wine);">&</p>
+          <h1 class="font-serif text-3xl sm:text-4xl font-light mb-4" style="color: var(--fg);">
+            Dulakshi
+          </h1>
+          <div class="w-16 h-px mb-4" style="background: var(--accent);"></div>
+          <p class="font-serif text-xl sm:text-2xl mb-2" style="color: var(--fg-light);">23 April 2026</p>
+          <p class="text-xs tracking-wide" style="color: var(--muted);">Manora Heritage, Dambadeniya</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="mt-8 text-sm tracking-wide reveal-item" style="color: var(--muted); transition-delay: 0.2s;" id="tapHint">
+      Tap to open
+    </p>
+
+    <div class="scroll-indicator" id="scrollIndicator">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--muted);">
+        <path d="M12 5v14M5 12l7 7 7-7"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Main Content Section -->
+  <section class="px-4 sm:px-6 py-12 sm:py-20 relative z-10" id="mainContent" style="display: none;">
+    <div class="max-w-lg mx-auto">
+      
+      <!-- Full Invitation Card -->
+      <div class="main-card reveal-item" id="invitationCard">
+        <!-- Couple Photo Area -->
+        <div class="couple-photo">
+          <img src="naleen.png" 
+               alt="Naleen and Dulakshi Wedding Invitation" 
+               loading="eager"
+               crossorigin="anonymous">
+          <!-- Decorative corners -->
+          <svg class="corner-decoration top-left" viewBox="0 0 60 60" fill="none">
+            <path d="M0 0 L30 0 L30 5 L5 5 L5 30 L0 30 Z" fill="currentColor" style="color: var(--accent)"/>
+          </svg>
+          <svg class="corner-decoration bottom-right" viewBox="0 0 60 60" fill="none">
+            <path d="M0 0 L30 0 L30 5 L5 5 L5 30 L0 30 Z" fill="currentColor" style="color: var(--accent)"/>
+          </svg>
+        </div>
+
+        <!-- Card Content -->
+        <div class="p-6 sm:p-8">
+          
+          <!-- Guest Name Input -->
+          <div class="text-center mb-8">
+            <p class="font-serif text-lg mb-3" style="color: var(--fg-light);">request the honour of the gracious presence of</p>
+            <input type="text" 
+                   id="guestNameInput" 
+                   class="form-input" 
+                   placeholder="Type guest name..."
+                   aria-label="Guest Name">
+          </div>
+
+          <div class="w-20 h-px mx-auto mb-8" style="background: var(--border);"></div>
+
+          <div class="text-center">
+            <button class="message-host" id="messageHost" aria-label="Message the host">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+              Message host
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Copy Button Section -->
+      <div class="text-center mt-8 reveal-item">
+        <button id="copyBtn" class="copy-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            Copy Invitation Photo
+        </button>
+        <p class="text-xs mt-3" style="color: var(--muted);">Copy the photo and paste it directly into WhatsApp</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-8 px-4 text-center relative z-10" id="footer" style="display: none;">
+    <div class="max-w-lg mx-auto">
+      <div class="w-16 h-px mx-auto mb-6" style="background: var(--border);"></div>
+      <p class="text-xs tracking-widest uppercase mb-3" style="color: var(--muted);">
+        Sent with love via Paperless Post
+      </p>
+      <div class="flex justify-center gap-6 text-xs mb-4 flex-wrap">
+        <a href="#" class="hover:underline" style="color: var(--fg-light);">Terms of Service</a>
+        <a href="#" class="hover:underline" style="color: var(--fg-light);">Privacy Policy</a>
+        <a href="#" class="hover:underline" style="color: var(--fg-light);">Help</a>
+      </div>
+      <p class="text-xs" style="color: var(--muted);">2026 Naleen & Dulakshi Wedding. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+  <script>
+    // State
+    const state = {
+      envelopeOpened: false
+    };
+
+    // DOM Elements
+    let envelope = null;
+    let heroSection = null;
+    let mainContent = null;
+    let footer = null;
+    let tapHint = null;
+    let scrollIndicator = null;
+    let messageHost = null;
+    let toast = null;
+    let revealItems = null;
+    let guestNameInput = null;
+    let copyBtn = null;
+    let invitationCard = null;
+
+    // Initialize when DOM is ready
+    document.addEventListener('DOMContentLoaded', function() {
+      // Get DOM elements
+      envelope = document.getElementById('envelope');
+      heroSection = document.getElementById('heroSection');
+      mainContent = document.getElementById('mainContent');
+      footer = document.getElementById('footer');
+      tapHint = document.getElementById('tapHint');
+      scrollIndicator = document.getElementById('scrollIndicator');
+      messageHost = document.getElementById('messageHost');
+      toast = document.getElementById('toast');
+      revealItems = document.querySelectorAll('.reveal-item');
+      guestNameInput = document.getElementById('guestNameInput');
+      copyBtn = document.getElementById('copyBtn');
+      invitationCard = document.getElementById('invitationCard');
+
+      // Initial reveal animation for hero items
+      setTimeout(function() {
+        revealItems.forEach(function(item) {
+          if (item.closest('#heroSection') || item.id === 'tapHint') {
+            item.classList.add('visible');
+          }
+        });
+      }, 300);
+
+      // Setup event listeners
+      setupEventListeners();
+    });
+
+    function setupEventListeners() {
+      // Envelope click handler
+      envelope.addEventListener('click', openEnvelope);
+      envelope.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openEnvelope();
+        }
+      });
+
+      // Message host
+      messageHost.addEventListener('click', function() {
+        showToast('Opening message dialog...');
+      });
+
+      // Copy Button
+      copyBtn.addEventListener('click', handleCopy);
+    }
+
+    function openEnvelope() {
+      if (state.envelopeOpened) return;
+      state.envelopeOpened = true;
+      
+      envelope.classList.add('opened');
+      tapHint.style.opacity = '0';
+      
+      // After envelope animation, show main content
+      setTimeout(function() {
+        heroSection.classList.add('expanded');
+        mainContent.style.display = 'block';
+        footer.style.display = 'block';
+        
+        // Trigger reveal animations
+        const contentItems = mainContent.querySelectorAll('.reveal-item');
+        contentItems.forEach(function(item, index) {
+          setTimeout(function() {
+            item.classList.add('visible');
+          }, index * 100);
+        });
+        
+        // Show scroll indicator
+        setTimeout(function() {
+          scrollIndicator.classList.add('visible');
+        }, 800);
+        
+      }, 1200);
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      
+      setTimeout(function() {
+        toast.classList.remove('show');
+      }, 4000);
+    }
+
+    async function handleCopy() {
+      const name = guestNameInput.value.trim();
+      if (!name) {
+        showToast('Please enter a guest name first');
+        guestNameInput.focus();
+        return;
+      }
+
+      showToast('Preparing photo...');
+      copyBtn.disabled = true;
+
+      try {
+        const canvas = await html2canvas(invitationCard, {
+            scale: 2,
+            useCORS: true,
+            allowTaint: true,
+            backgroundColor: '#FDF8F3'
+        });
+
+        canvas.toBlob(async (blob) => {
+            if (!blob) {
+                showToast('Failed to create image');
+                copyBtn.disabled = false;
+                return;
+            }
+            
+            try {
+                // Modern Clipboard API
+                const item = new ClipboardItem({ 'image/png': blob });
+                await navigator.clipboard.write([item]);
+                showToast('Photo copied! Paste it in WhatsApp now.');
+            } catch (err) {
+                console.error('Failed to copy via API:', err);
+                // Fallback: Download
+                const link = document.createElement('a');
+                link.download = 'Wedding-Invitation.png';
+                link.href = URL.createObjectURL(blob);
+                link.click();
+                showToast('Browser blocked copy. Image downloaded instead.');
+            }
+            copyBtn.disabled = false;
+        }, 'image/png');
+
+      } catch (error) {
+        console.error('Error generating photo:', error);
+        showToast('An error occurred.');
+        copyBtn.disabled = false;
+      }
+    }
+
+    // Intersection Observer for scroll animations
+    document.addEventListener('DOMContentLoaded', function() {
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      };
+
+      const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, observerOptions);
+
+      // Observe reveal items after content is shown
+      setTimeout(function() {
+        const allRevealItems = document.querySelectorAll('.reveal-item');
+        allRevealItems.forEach(function(item) {
+          observer.observe(item);
+        });
+      }, 1500);
+    });
+  </script>
+</body>
+</html>
